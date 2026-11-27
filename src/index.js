@@ -12,6 +12,10 @@ import hakimSadHead from './hakim/sad.png';
 import hakimRightArm from './hakim/right-arm.png';
 import hakimLeftArm from './hakim/left-arm.png';
 import bgImage from './BG.png';
+import celebrationRobotsImg from './Celebration/assets/celbr.png';
+import resultsPanelArtImg from './assets/results-panel-empty.png';
+import celebrationTitleImg from './ResultsPanel/assets/good.png';
+import retryButtonImg from './assets/retry.png';
 import { Bullet } from './Bullet';
 import { playShootSound, playPopSound, playVictorySound, playErrorSound } from './SoundEffects';
 import { GameAPI, BOY_GAME_ID, wordToLetters, refreshAccessToken } from './gameApi';
@@ -273,6 +277,31 @@ import { handleExitSite } from './utils/navigation';
       }
 
       renderWelcome(false, validQuestions.length);
+
+      // Progressive question media preload (first 2 immediately, rest + end-screen assets in idle time)
+      const preloadQuestionMedia = (items) => {
+        items.forEach((item) => {
+          if (item.imageUrl) {
+            const img = new Image();
+            img.src = item.imageUrl;
+          }
+        });
+      };
+      preloadQuestionMedia(backendWords.slice(0, 2));
+      const preloadDeferredAssets = () => {
+        preloadQuestionMedia(backendWords.slice(2));
+        [celebrationRobotsImg, resultsPanelArtImg, celebrationTitleImg, retryButtonImg].forEach((src) => {
+          if (src) {
+            const img = new Image();
+            img.src = src;
+          }
+        });
+      };
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        window.requestIdleCallback(preloadDeferredAssets, { timeout: 2500 });
+      } else {
+        setTimeout(preloadDeferredAssets, 1200);
+      }
     } catch (err) {
       console.error("Failed to load questions or token damaged:", err);
       const isAuthOrRefresh = err?.status === 401 || err?.message?.toLowerCase()?.includes('token') || err?.message?.toLowerCase()?.includes('auth');
@@ -1108,7 +1137,7 @@ import { handleExitSite } from './utils/navigation';
 
           // Spawn floating score/error display text
           const scoreStyle = new TextStyle({
-            fontFamily: 'Lateef',
+            fontFamily: '"Scheherazade New", serif',
             fontSize: 20,
             fontWeight: 'bold',
             fill: scoreTextColor,

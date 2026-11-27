@@ -170,9 +170,9 @@ export class Balloon {
     this.sprite.height = this.radius * 2;
     this.view.addChild(this.sprite);
 
-    // Letter Text: Inter 700, #FFFFFF
+    // Letter Text: Scheherazade New 700, #FFFFFF
     const textStyle = new TextStyle({
-      fontFamily: '"Inter", sans-serif',
+      fontFamily: '"Scheherazade New", serif',
       fontSize: Math.round(this.radius * 1.23), // 64px on 104px balloon
       fontWeight: '700',
       fill: '#ffffff',

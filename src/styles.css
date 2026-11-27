@@ -320,9 +320,15 @@ canvas {
   gap: 8px;
 }
 
+#hud-container,
+#hud-container *,
+.answer-feedback-card {
+  font-family: 'Scheherazade New', serif !important;
+}
+
 .question-media-text {
   color: #fff;
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Scheherazade New', serif !important;
   font-size: clamp(1.1rem, 2.2vw, 1.6rem);
   font-weight: 800;
   line-height: 1.2;

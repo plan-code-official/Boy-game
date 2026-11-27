@@ -21,6 +21,7 @@
     "@babel/plugin-proposal-class-properties": "^7.10.1",
     "@vitejs/plugin-react": "^6.1.1",
     "vite": "^8.1.0",
+    "vite-imagetools": "^12.0.2",
     "wrangler": "^4.0.0"
   },
   "main": "/index.html"
