@@ -314,29 +314,22 @@ import { handleExitSite } from './utils/navigation';
     }
   }
 
-  // Load the assets.
+  // Load the assets. Explicit parser: 'texture' is required so PixiJS v8 can load
+  // extensionless vite-imagetools dev URLs (/@imagetools/<hash>) as well as production .webp URLs.
   await Assets.load([
-    {
-      alias: 'robot',
-      src: robotImage,
-    },
-    {
-      alias: 'robot2',
-      src: robot2Image,
-    },
-    { alias: 'hakim-core', src: hakimCore },
-    { alias: 'hakim-head', src: hakimHead },
-    { alias: 'hakim-happy-head', src: hakimHappyHead },
-    { alias: 'hakim-sad-head', src: hakimSadHead },
-    { alias: 'hakim-right-arm', src: hakimRightArm },
-    { alias: 'hakim-left-arm', src: hakimLeftArm },
-    {
-      alias: 'cityBg',
-      src: bgImage,
-    },
+    { alias: 'robot', src: robotImage, parser: 'texture' },
+    { alias: 'robot2', src: robot2Image, parser: 'texture' },
+    { alias: 'hakim-core', src: hakimCore, parser: 'texture' },
+    { alias: 'hakim-head', src: hakimHead, parser: 'texture' },
+    { alias: 'hakim-happy-head', src: hakimHappyHead, parser: 'texture' },
+    { alias: 'hakim-sad-head', src: hakimSadHead, parser: 'texture' },
+    { alias: 'hakim-right-arm', src: hakimRightArm, parser: 'texture' },
+    { alias: 'hakim-left-arm', src: hakimLeftArm, parser: 'texture' },
+    { alias: 'cityBg', src: bgImage, parser: 'texture' },
     {
       alias: 'platform',
       src: 'https://pixijs.com/assets/tutorials/spineboy-adventure/platform.png',
+      parser: 'texture',
     },
   ]);
 

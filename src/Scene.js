@@ -32,14 +32,22 @@ export class Scene {
 
     // Use the supplied background texture unchanged. Its scale is uniform, so
     // its aspect ratio and ground level are identical in every world tile.
-    Assets.load(bgImage).then((texture) => {
+    const applyBackgroundTexture = (texture) => {
+      if (!texture) return;
       const bgScale = this.height / texture.height;
       this.backgroundTexture = texture;
       this.backgroundScale = bgScale;
       this.backgroundWidth = texture.width * bgScale;
       this.createBackgroundSections();
       this.layoutBackgroundSections();
-    });
+    };
+
+    const cachedBg = Assets.get('cityBg');
+    if (cachedBg) {
+      applyBackgroundTexture(cachedBg);
+    } else {
+      Assets.load({ src: bgImage, parser: 'texture' }).then(applyBackgroundTexture);
+    }
   }
 
   resize(width, height) {
