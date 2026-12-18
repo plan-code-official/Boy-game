@@ -5,7 +5,7 @@ let latestToken = null;
 
 export const refreshAccessToken = async () => {
   try {
-    let refreshRes = await fetch(`${API_BASE_URL}/student/refresh`, {
+    let refreshRes = await fetch(`${API_BASE_URL}/child/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -101,29 +101,29 @@ export class GameAPI {
 
   async getQuestions(gameId, lessonId) {
     const endpoint = lessonId 
-      ? `/student/games/${gameId}/questions?lessonId=${lessonId}`
-      : `/student/games/${gameId}/questions`;
+      ? `/child/games/${gameId}/questions?lessonId=${lessonId}`
+      : `/child/games/${gameId}/questions`;
     return this.request(endpoint);
   }
 
   async startSession(gameId, lessonId) {
     const endpoint = lessonId 
-      ? `/student/games/${gameId}/sessions?lessonId=${lessonId}`
-      : `/student/games/${gameId}/sessions`;
+      ? `/child/games/${gameId}/sessions?lessonId=${lessonId}`
+      : `/child/games/${gameId}/sessions`;
     return this.request(endpoint, {
       method: 'POST',
     });
   }
 
   async submitAnswers(sessionId, answers) {
-    return this.request(`/student/games/sessions/${sessionId}/submit-answers`, {
+    return this.request(`/child/games/sessions/${sessionId}/submit-answers`, {
       method: 'POST',
       body: JSON.stringify({ answers }),
     });
   }
 
   async completeSession(sessionId) {
-    return this.request(`/student/games/sessions/${sessionId}/complete`, {
+    return this.request(`/child/games/sessions/${sessionId}/complete`, {
       method: 'POST',
     });
   }
